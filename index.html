@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EVA RPG · mesa virtual com inteligência</title>
+<meta name="description" content="EVA RPG: sistemas de RPG de mesa, criador de sistemas, fichas em mapa mental, mesa virtual 2D e 3D, dados 3D e a Eva ajudando mestre e jogadores.">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EVA RPG"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="js/install.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/"}}</script>
+<script src="lib/supabase.js"></script>
+</head>
+<body>
+
+<!-- CARREGAMENTO -->
+<section id="loader" class="screen">
+  <div class="rune">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e8a33d" stroke-width="1"/><circle cx="50" cy="50" r="40" fill="none" stroke="#e8a33d" stroke-width=".5" stroke-dasharray="2 4"/><polygon points="50,8 86,29 86,71 50,92 14,71 14,29" fill="none" stroke="#e8a33d" stroke-width="1.2"/><polygon points="50,8 86,71 14,71" fill="none" stroke="#e8a33d" stroke-width=".7"/><polygon points="50,92 14,29 86,29" fill="none" stroke="#e8a33d" stroke-width=".7"/></svg>
+    <svg class="b" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="#4fc1b4" stroke-width=".8" stroke-dasharray="6 3"/><text x="50" y="57" text-anchor="middle" font-family="Cinzel" font-size="20" fill="#4fc1b4">20</text></svg>
+  </div>
+  <h1>EVA RPG</h1>
+  <div class="sub">MESA · SISTEMAS · HISTÓRIAS</div>
+  <div class="bar"><i id="loadBar"></i></div>
+  <div class="pct" id="loadPct">0%</div>
+  <div class="tip" id="loadTip">Afiando as espadas...</div>
+</section>
+
+<!-- APRESENTAÇÃO -->
+<section id="tour" class="screen hidden">
+  <button class="skip" id="tourSkip">PULAR APRESENTAÇÃO ›</button>
+  <div class="wrap">
+    <div class="txt">
+      <div class="step" id="tStep">01 / 06</div>
+      <h2 id="tTitle"></h2>
+      <p id="tText"></p>
+      <div class="nav"><button class="btn next" id="tNext">Próximo ›</button><span class="wait" id="tWait">leia com calma...</span></div>
+      <div class="dots" id="tDots"></div>
+    </div>
+    <div class="demo" id="tDemo"></div>
+  </div>
+</section>
+
+<!-- EVA SE APRESENTA -->
+<section id="evaIntro" class="screen hidden">
+  <button class="btn ghost sm skip" id="introSkip">Pular ›</button>
+  <div class="box">
+    <div class="portrait" id="introPortrait"></div>
+    <div>
+      <div class="wave" id="introWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>Eva</h2>
+      <div class="say" id="introSay"></div>
+      <div class="row" style="flex-wrap:wrap" id="introChoice">
+        <button class="btn teal" data-v="voz">🔊 Fale comigo com a sua voz</button>
+        <button class="btn ghost" data-v="texto">💬 Só por escrito</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTA -->
+<section id="auth" class="screen hidden">
+  <div class="card">
+    <h1>EVA RPG</h1>
+    <div class="tabs"><button class="on" data-t="criar">Criar conta</button><button data-t="entrar">Entrar</button></div>
+    <form id="authForm" class="col">
+      <label class="f">Nome de usuário<input id="aUser" autocomplete="username" maxlength="20" placeholder="ex: mestre_raul" required></label>
+      <label class="f">Senha<input id="aPass" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label class="f" id="aConfWrap">Confirmar senha<input id="aConf" type="password" autocomplete="new-password" minlength="6"></label>
+      <div class="err" id="aErr"></div>
+      <button class="btn" type="submit" id="aBtn">Criar conta</button>
+      <small style="color:var(--mute)">Só nome de usuário e senha. Letras minúsculas, números, _ e ponto. O dono do site pode ver seu nome de usuário, quando você entrou, as mesas e o que você criou e escreveu, para manter a comunidade segura. Sua senha fica criptografada e ninguém vê.</small>
+    </form>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app" class="screen hidden">
+  <header>
+    <button class="codbtn" id="codBtn" title="Tenho um código">🎁</button><div class="logo">EVA RPG</div>
+    <nav id="nav">
+      <button data-p="inicio" class="on">Início</button>
+      <button data-p="sistemas">Sistemas</button>
+      <button data-p="campanhas">Campanhas</button>
+      <button data-p="fichas">Fichas</button>
+      <button data-p="mesa">Mesa</button>
+      <button data-p="comunidade">Comunidade</button>
+    </nav>
+    <div class="sp"></div>
+    <div class="me" id="meName"></div>
+    <button class="btn ghost sm prefsb" id="prefsBtn" title="Personalizar cores, modo claro/escuro, animação e 3D">🎨 Personalizar</button>
+    <button class="btn ghost sm" id="logout">Sair</button>
+  </header>
+  <main id="main"></main>
+</section>
+
+<div id="eva"><div class="bubble" id="evaBubble"></div><div class="ava" id="evaAva" title="Eva"><div class="mute" id="evaMute">🔊</div></div></div>
+<a class="badge-bandock" href="https://banduban.neocities.org/" target="_blank" rel="noopener">criado por BANDOCK</a>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

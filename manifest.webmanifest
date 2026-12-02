@@ -1,0 +1,54 @@
+{
+ "name": "EVA RPG",
+ "short_name": "EVA RPG",
+ "description": "Mesa virtual de RPG com a Eva ajudando mestre e jogadores.",
+ "id": "/",
+ "start_url": "/?app=pwa",
+ "scope": "/",
+ "display": "standalone",
+ "display_override": [
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#0b0806",
+ "theme_color": "#0b0806",
+ "lang": "pt-BR",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "/img/fundo.jpg",
+   "sizes": "1920x1072",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "EVA RPG"
+  },
+  {
+   "src": "/img/eva.jpg",
+   "sizes": "357x640",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "A Eva"
+  }
+ ]
+}
