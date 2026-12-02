@@ -11,7 +11,7 @@
   var celular = ios || android || /Mobi/.test(ua);
   var promptEv = null;
   window.EVA_INSTALADO = standalone || nativo;
-  if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); promptEv = e; });
   addEventListener('appinstalled', function () { promptEv = null; esconderBanner(); });
 
@@ -88,7 +88,7 @@
   function criarBanner() {
     if (window.EVA_INSTALADO || ban || document.body.dataset.semBanner !== undefined) return;
     ban = document.createElement('div'); ban.className = 'evi-ban';
-    ban.innerHTML = '<img src="/icons/icon-192.png" alt=""><div><b>Instale o EVA RPG</b><small>' + (celular ? 'App no seu celular, em tela cheia' : 'Programa no seu computador') + '. Grátis e seguro.</small></div><button class="evi-go">Instalar</button><button class="evi-x" aria-label="Fechar">×</button>';
+    ban.innerHTML = '<img src="icons/icon-192.png" alt=""><div><b>Instale o EVA RPG</b><small>' + (celular ? 'App no seu celular, em tela cheia' : 'Programa no seu computador') + '. Grátis e seguro.</small></div><button class="evi-go">Instalar</button><button class="evi-x" aria-label="Fechar">×</button>';
     document.body.appendChild(ban);
     ban.querySelector('.evi-go').onclick = instalar;
     ban.querySelector('.evi-x').onclick = function () { esconderBanner(true); };
